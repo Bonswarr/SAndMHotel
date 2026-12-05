@@ -7,6 +7,6 @@ require_once 'database_creation.php';
 <!DOCTYPE html>
 <html>
     <body>
-        Test
+        This is the index page
     </body>
 </html>
