@@ -3,7 +3,7 @@
 require_once 'database_connection.php';
 
 try {
-    $schema = <<<SQL
+    $tableData = <<<SQL
         CREATE TABLE IF NOT EXISTS "Hotel" (
         "hotelID" INTEGER PRIMARY KEY AUTOINCREMENT,
         "hotelName" TEXT NOT NULL,
@@ -36,24 +36,17 @@ try {
 
         CREATE TABLE IF NOT EXISTS "Booking" (
         "bookingID" INTEGER PRIMARY KEY AUTOINCREMENT,
-        "hotelID" INTEGER NOT NULL,
+        "roomID" INTEGER NOT NULL,
         "guestID" INTEGER NOT NULL,
         "startDate" TEXT NOT NULL,
         "endDate" TEXT NOT NULL,
-        FOREIGN KEY ("hotelID") REFERENCES "Hotel" ("hotelID") ON DELETE CASCADE,
+        FOREIGN KEY ("roomID") REFERENCES "Room" ("roomID") ON DELETE CASCADE,
         FOREIGN KEY ("guestID") REFERENCES "Guest" ("guestID") ON DELETE CASCADE
-        );
-
-        CREATE TABLE IF NOT EXISTS "BookingRoomBridge" (
-        "bookingID" INTEGER NOT NULL,
-        "roomID" INTEGER NOT NULL,
-        PRIMARY KEY ("bookingID", "roomID"),
-        FOREIGN KEY ("bookingID") REFERENCES "Booking" ("bookingID") ON DELETE CASCADE,
-        FOREIGN KEY ("roomID") REFERENCES "Room" ("roomID") ON DELETE CASCADE
         );
         SQL;
 
-        $pdo->exec($schema);
+        $pdo->exec($tableData);
+        require_once __DIR__ . '/database_population.php';
             echo "Database setup complete! Tables created in: " . $databasePath . PHP_EOL;
         } catch (PDOException $e) {
             die("Database setup failed: " . $e->getMessage() . PHP_EOL);
