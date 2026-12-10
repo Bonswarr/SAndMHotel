@@ -3,7 +3,8 @@
     <body>
         RoomType Creation page
         <form>
-            <input type="text" id="RoomType Name" name="RoomType Name">
+            Name: <input type="text" id="roomTypeName" name="roomTypeName">
+            <br>
             <input type="submit" value="submit">
         </form>
     </body>
