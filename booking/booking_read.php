@@ -49,6 +49,8 @@ if ($error === '') {
     }
 }
 ?>
+
+<?php include '../sharedheader.php'; ?>
 <!DOCTYPE html>
 <html>
     <body>

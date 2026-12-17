@@ -3,7 +3,7 @@ require_once 'database_connection.php';
 require_once 'database_creation.php';
 
 ?>
-
+<?php include 'sharedheader.php'; ?>
 <!DOCTYPE html>
 <html>
     <body>
